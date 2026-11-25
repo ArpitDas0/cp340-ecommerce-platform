@@ -30,9 +30,9 @@ export function SiteFooter() {
           <strong>A concept, thoughtfully growing.</strong> This is a course demonstration.
           Products, prices, and packaging are fictional; nothing is available to purchase. No
           medical claims are made. Stripe-hosted test checkout simulates payments without charging
-          real money or shipping products. Use test details only. This site has no accounts or
-          application analytics. Your collection filter and menu choices stay in page memory and
-          reset on reload.
+          real money or shipping products. Use test details only. This site has no accounts. We use
+          Vercel Web Analytics for basic visit statistics. Your cart is saved in this browser;
+          collection filter and menu choices reset on reload.
         </p>
         <p>
           Hosted on Vercel, which may process connection information such as IP addresses and

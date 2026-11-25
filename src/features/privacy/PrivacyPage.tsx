@@ -12,7 +12,7 @@ export function PrivacyPage() {
             A little clarity about <em>your data.</em>
           </>
         }
-        description="How this Moss & Mind demo works, what it collects, and the settings we use. Updated October 29, 2026."
+        description="How this Moss & Mind demo works, what it collects, and the settings we use. Updated November 25, 2026."
       />
       <div className="privacy-content container">
         <section aria-labelledby="privacy-demo">
@@ -59,9 +59,32 @@ export function PrivacyPage() {
             or save those choices in local or session storage.
           </p>
           <p>
-            We have not installed analytics or advertising trackers, embedded third-party content,
-            or forms that collect your personal information. Product visuals and the About page's 3D
-            model are served from this website.
+            We have not installed advertising trackers or embedded third-party content. Product
+            visuals and the About page's 3D model are served from this website.
+          </p>
+        </section>
+        <section aria-labelledby="privacy-analytics">
+          <h2 id="privacy-analytics">Website analytics</h2>
+          <p>
+            We use Vercel Web Analytics on our public website to understand visits, page views,
+            popular pages, and referral sources for our CP340 project. Vercel also provides
+            aggregated browser, device, and approximate location information. Its analytics uses a
+            daily visitor identifier derived from request information, without analytics cookies or
+            tracking visitors across different days or websites.
+          </p>
+          <p>
+            We remove query strings and URL fragments from analytics page addresses, including
+            Stripe checkout references. We do not send cart contents, payment details, email
+            addresses, or custom purchase events to analytics. Local development and preview
+            deployment addresses do not collect these analytics. See{' '}
+            <a
+              href="https://vercel.com/docs/analytics/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Vercel's analytics privacy documentation
+            </a>{' '}
+            for details.
           </p>
         </section>
         <section aria-labelledby="privacy-host">
@@ -110,8 +133,8 @@ export function PrivacyPage() {
         <section aria-labelledby="privacy-updates">
           <h2 id="privacy-updates">As the project grows</h2>
           <p>
-            If we add accounts, live payments, analytics, or other services in a later version, we
-            will update this notice and review the settings before collecting that information.
+            If we add accounts, live payments, or other services in a later version, we will update
+            this notice and review the settings before collecting that information.
           </p>
         </section>
         <Link className="text-link" to="/collection">

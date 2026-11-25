@@ -11,6 +11,7 @@ import { RouteEffects } from './RouteEffects';
 import { CheckoutResultPage } from '../features/checkout/CheckoutResultPage';
 import { CartProvider } from '../features/cart/CartContext';
 import { CartPage } from '../features/cart/CartPage';
+import { SiteAnalytics } from '../features/analytics/SiteAnalytics';
 
 const AboutPage = lazy(() =>
   import('../features/about/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })),
@@ -51,6 +52,7 @@ export function App() {
         </Routes>
       </main>
       <SiteFooter />
+      <SiteAnalytics />
     </CartProvider>
   );
 }
