@@ -30,6 +30,20 @@ Use actual numbers from the dashboard, with the date range, definition, business
 
 ## Verification
 
+Verified on November 25, 2026, with application commit `1657009` deployed to Production (`dpl_iKgwfBsGR4opXR47n3jLVJbw2wnh`):
+
+- TypeScript, ESLint, Prettier, all 10 tests, and the production build passed. The initial sandboxed run could not reach the loopback HTTP test server; the network-enabled rerun passed without code changes.
+- The deployed page loaded `@vercel/analytics/react` 2.0.1 and `/_vercel/insights/script.js` returned HTTP 200 JavaScript.
+- Actual browser navigation visited Home, Products, Blog, and Privacy. A cart addition/drawer check still displayed the correct CAD 28.00 total. These are verification visits, not independent customer demand.
+- The owner supplied an initial dashboard screenshot showing 1 visitor and 2 page views. A later read-only Vercel API query confirmed 1 visitor and 4 page views, with one view each for `/`, `/collection`, `/blog`, and `/privacy`. These observations are snapshots, not the final report dataset.
+- The public Privacy page and footer reflected the new service, and no error-level console messages appeared in the sampled navigation. Invalid checkout references continued to return HTTP 400.
+- Privacy tests verified that checkout references, query strings, and fragments are removed and that other origins are rejected.
+- `npm audit` reported nine moderate advisories in existing ESLint/TypeScript-ESLint development dependencies, with no high or critical advisories. The analytics package was not an affected package. Dependency security maintenance remains separate from analytics data collection.
+
+The initial dashboard screenshot is saved outside Git in the local Codex artifact folder as `assignment3-analytics-initial-dashboard.png`. Capture fresh dashboard evidence for submission on Friday.
+
+For later changes:
+
 - Run `npm run check`, `npm test`, and `npm run build`.
 - Verify the deployed analytics script loads and real browser visits appear in the dashboard.
 - Follow a normal Home -> Products -> Cart -> Blog navigation path and confirm distinct page paths are recorded.
