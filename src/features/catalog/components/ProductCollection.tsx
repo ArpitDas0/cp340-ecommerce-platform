@@ -137,7 +137,11 @@ export function ProductCollection({ variant = 'preview' }: ProductCollectionProp
           View all products <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
       )}
-      <ProductDetails product={selectedProduct} onClose={() => setSelectedProduct(null)} />
+      <ProductDetails
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onSelectProduct={setSelectedProduct}
+      />
     </section>
   );
 }

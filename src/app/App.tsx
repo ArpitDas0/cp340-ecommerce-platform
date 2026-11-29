@@ -12,6 +12,8 @@ import { CheckoutResultPage } from '../features/checkout/CheckoutResultPage';
 import { CartProvider } from '../features/cart/CartContext';
 import { CartPage } from '../features/cart/CartPage';
 import { SiteAnalytics } from '../features/analytics/SiteAnalytics';
+import { LiveChat } from '../features/support/LiveChat';
+import { ContactPage } from '../features/support/ContactPage';
 
 const AboutPage = lazy(() =>
   import('../features/about/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })),
@@ -45,6 +47,7 @@ export function App() {
             }
           />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout/success" element={<CheckoutResultPage key="success" />} />
           <Route path="/checkout/cancel" element={<CheckoutResultPage key="cancel" canceled />} />
@@ -53,6 +56,7 @@ export function App() {
       </main>
       <SiteFooter />
       <SiteAnalytics />
+      <LiveChat />
     </CartProvider>
   );
 }
