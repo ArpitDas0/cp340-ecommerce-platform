@@ -1,0 +1,101 @@
+{
+  "verifiedAt": "2026-11-30T01:44:42.802Z",
+  "origin": "https://mossandmind.vercel.app",
+  "checks": [
+    {
+      "name": "HTTP redirects to the HTTPS origin",
+      "passed": true
+    },
+    {
+      "name": "/: responds successfully or rejects the incomplete checkout reference",
+      "passed": true
+    },
+    {
+      "name": "/: HSTS enabled",
+      "passed": true
+    },
+    {
+      "name": "/: framing denied",
+      "passed": false
+    },
+    {
+      "name": "/: MIME sniffing disabled",
+      "passed": false
+    },
+    {
+      "name": "/collection: responds successfully or rejects the incomplete checkout reference",
+      "passed": true
+    },
+    {
+      "name": "/collection: HSTS enabled",
+      "passed": true
+    },
+    {
+      "name": "/collection: framing denied",
+      "passed": false
+    },
+    {
+      "name": "/collection: MIME sniffing disabled",
+      "passed": false
+    },
+    {
+      "name": "/api/checkout: responds successfully or rejects the incomplete checkout reference",
+      "passed": true
+    },
+    {
+      "name": "/api/checkout: HSTS enabled",
+      "passed": true
+    },
+    {
+      "name": "/api/checkout: framing denied",
+      "passed": false
+    },
+    {
+      "name": "/api/checkout: MIME sniffing disabled",
+      "passed": true
+    }
+  ],
+  "results": [
+    {
+      "url": "http://mossandmind.vercel.app/",
+      "status": 308,
+      "location": "https://mossandmind.vercel.app/"
+    },
+    {
+      "url": "https://mossandmind.vercel.app/",
+      "status": 200,
+      "headers": {
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()"
+      }
+    },
+    {
+      "url": "https://mossandmind.vercel.app/collection",
+      "status": 200,
+      "headers": {
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()"
+      }
+    },
+    {
+      "url": "https://mossandmind.vercel.app/api/checkout",
+      "status": 400,
+      "headers": {
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()"
+      }
+    }
+  ]
+}
