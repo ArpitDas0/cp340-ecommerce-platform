@@ -3,6 +3,8 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { products } from '../src/features/catalog/data/products.ts';
 import { reviewLimits } from '../src/features/reviews/types.ts';
 import type { Review } from '../src/features/reviews/types.ts';
+import { checkoutOrigin } from './checkout.ts';
+import { assertSameOriginWrite, readJsonBody, RequestSecurityError } from './request-security.ts';
 
 export type ReviewStore = {
   list: (productId: string) => Review[] | Promise<Review[]>;
@@ -10,7 +12,6 @@ export type ReviewStore = {
 };
 
 type ReviewRequest = IncomingMessage & { body?: unknown };
-const maxRequestBytes = 8192;
 const submissionId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export function upstashReviewStore(environment = process.env): ReviewStore | undefined {
@@ -55,27 +56,11 @@ export function upstashReviewStore(environment = process.env): ReviewStore | und
   };
 }
 
-async function readReview(request: ReviewRequest): Promise<unknown> {
-  if (request.body !== undefined) {
-    return typeof request.body === 'string' ? JSON.parse(request.body) : request.body;
-  }
-
-  request.setEncoding('utf8');
-  let body = '';
-  for await (const chunk of request.iterator({ destroyOnReturn: false })) {
-    body += String(chunk);
-    if (Buffer.byteLength(body) > maxRequestBytes) {
-      request.resume();
-      throw new RangeError('Review request is too large.');
-    }
-  }
-  return JSON.parse(body);
-}
-
 export async function handleReviews(
   request: ReviewRequest,
   response: ServerResponse,
   store = upstashReviewStore(),
+  environment = process.env,
 ) {
   response.setHeader('Content-Type', 'application/json');
   response.setHeader('Cache-Control', 'no-store');
@@ -98,20 +83,16 @@ export async function handleReviews(
 
   let review: Review | undefined;
   if (request.method === 'POST') {
-    if (request.headers['content-type']?.split(';')[0]?.trim() !== 'application/json') {
-      return send(415, { error: 'Send the review as JSON.' });
-    }
-    if (Number(request.headers['content-length']) > maxRequestBytes) {
-      return send(413, { error: 'The review request is too large.' });
-    }
-
     let input: unknown;
     try {
-      input = await readReview(request);
+      assertSameOriginWrite(request, checkoutOrigin(environment));
+      input = await readJsonBody(request);
     } catch (error) {
-      return error instanceof RangeError
-        ? send(413, { error: 'The review request is too large.' })
-        : send(400, { error: 'The review request is invalid.' });
+      if (error instanceof RequestSecurityError)
+        return send(error.status, { error: error.message });
+      if (error instanceof SyntaxError)
+        return send(400, { error: 'The review request is invalid.' });
+      return send(503, { error: 'Reviews are temporarily unavailable.' });
     }
 
     if (!input || typeof input !== 'object' || Array.isArray(input)) {
