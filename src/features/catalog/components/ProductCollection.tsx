@@ -6,6 +6,7 @@ import type { CatalogFilter } from '../data/products';
 import type { Product } from '../types';
 import { ProductIllustration } from './ProductIllustration';
 import { ProductDetails } from './ProductDetails';
+import { ShareProduct } from './ShareProduct';
 import { formatCurrency } from '../../../lib/formatCurrency';
 import '../catalog.css';
 import { useCart } from '../../cart/context';
@@ -124,6 +125,7 @@ export function ProductCollection({ variant = 'preview' }: ProductCollectionProp
             >
               <Plus size={16} aria-hidden="true" /> Add to cart
             </button>
+            <ShareProduct productName={product.name} />
           </article>
         ))}
       </div>
