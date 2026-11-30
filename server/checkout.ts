@@ -3,6 +3,7 @@ import Stripe from 'stripe';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { products } from '../src/features/catalog/data/products.ts';
 import type { CheckoutConfirmation } from '../src/features/checkout/types.ts';
+import { assertSameOriginWrite, readJsonBody, RequestSecurityError } from './request-security.ts';
 
 type Environment = Record<string, string | undefined>;
 type CheckoutRequest = IncomingMessage & { body?: unknown };
@@ -148,19 +149,6 @@ export function verifiedConfirmation(session: Stripe.Checkout.Session): Checkout
   };
 }
 
-async function readBody(request: CheckoutRequest): Promise<unknown> {
-  if (request.body !== undefined) {
-    return typeof request.body === 'string' ? JSON.parse(request.body) : request.body;
-  }
-  let body = '';
-  for await (const chunk of request) {
-    body += String(chunk);
-    if (Buffer.byteLength(body) > 8192)
-      throw new CheckoutError(413, 'Checkout request is too large.');
-  }
-  return JSON.parse(body);
-}
-
 export async function handleCheckout(
   request: CheckoutRequest,
   response: ServerResponse,
@@ -187,13 +175,8 @@ export async function handleCheckout(
     }
 
     if (request.method === 'POST') {
-      if (request.headers['content-type']?.split(';')[0]?.trim() !== 'application/json') {
-        throw new CheckoutError(415, 'Checkout needs a JSON request.');
-      }
-      if (Number(request.headers['content-length'] ?? 0) > 8192) {
-        throw new CheckoutError(413, 'Checkout request is too large.');
-      }
-      const parameters = checkoutParameters(await readBody(request), origin);
+      assertSameOriginWrite(request, origin);
+      const parameters = checkoutParameters(await readJsonBody(request), origin);
       const stripe = createStripe(testSecretKey(environment));
       const session = await stripe.checkout.sessions.create(parameters);
       if (
@@ -216,7 +199,8 @@ export async function handleCheckout(
       send(200, verifiedConfirmation(session));
     }
   } catch (error) {
-    if (error instanceof CheckoutError) send(error.status, { error: error.message });
+    if (error instanceof CheckoutError || error instanceof RequestSecurityError)
+      send(error.status, { error: error.message });
     else if (error instanceof SyntaxError)
       send(400, { error: 'Checkout request could not be read.' });
     else if (
