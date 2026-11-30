@@ -33,7 +33,7 @@ test('reviews are validated, saved by product, and can be retried without duplic
   const postReview = (body: unknown, url = productUrl) =>
     fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Origin: 'https://mossandmind.vercel.app' },
       body: JSON.stringify(body),
     });
 
