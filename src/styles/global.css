@@ -285,6 +285,11 @@ button {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
 .demo-notice {
   color: var(--color-muted);
   font-size: 10px;
@@ -344,6 +349,19 @@ button {
   }
   .footer-bottom {
     flex-direction: column;
+  }
+}
+@media (max-width: 360px) {
+  .site-header {
+    gap: 8px;
+  }
+  .wordmark {
+    gap: 6px;
+    font-size: 22px;
+  }
+  .wordmark-icon {
+    width: 32px;
+    height: 32px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

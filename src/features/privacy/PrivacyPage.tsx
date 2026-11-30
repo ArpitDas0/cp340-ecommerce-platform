@@ -12,7 +12,7 @@ export function PrivacyPage() {
             A little clarity about <em>your data.</em>
           </>
         }
-        description="How this Moss & Mind demo works, what it collects, and the settings we use. Updated November 25, 2026."
+        description="How this Moss & Mind demo works, what it collects, and the settings we use. Updated November 29, 2026."
       />
       <div className="privacy-content container">
         <section aria-labelledby="privacy-demo">
@@ -58,9 +58,22 @@ export function PrivacyPage() {
             temporary page state and reset when you reload. Our application does not write cookies
             or save those choices in local or session storage.
           </p>
+          <p>Product visuals and the About page's 3D model are served from this website.</p>
+        </section>
+        <section aria-labelledby="privacy-support-reviews">
+          <h2 id="privacy-support-reviews">Live chat and product reviews</h2>
           <p>
-            We have not installed advertising trackers or embedded third-party content. Product
-            visuals and the About page's 3D model are served from this website.
+            When enabled, tawk.to provides live chat on Home and Products. It may use cookies or
+            browser storage and process messages and information you enter in chat. See{' '}
+            <a href="https://www.tawk.to/privacy-policy/" target="_blank" rel="noopener noreferrer">
+              tawk.to's privacy policy
+            </a>
+            .
+          </p>
+          <p>
+            Reviews are optional. Your display name, star rating, and written review are public.
+            Published reviews are stored in Upstash Redis on the hosted site so visitors can see
+            them on other devices. Use a nickname and keep personal details out of your review.
           </p>
         </section>
         <section aria-labelledby="privacy-analytics">

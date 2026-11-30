@@ -45,6 +45,11 @@ const pages: Record<string, { title: string; description: string; robots?: strin
     description:
       'Learn how the Moss & Mind student e-commerce course demo handles cart data, test checkout, hosting, and privacy settings.',
   },
+  '/contact': {
+    title: 'Demo Contact Form | Moss & Mind',
+    description: 'Try the Moss & Mind course demo contact form and see an instant simulated reply.',
+    robots: 'noindex, follow',
+  },
 };
 
 export function RouteEffects() {

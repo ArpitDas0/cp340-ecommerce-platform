@@ -1,0 +1,50 @@
+.contact-content {
+  max-width: 560px;
+  padding-block: 32px 64px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 5vw, 28px);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.contact-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid var(--color-muted);
+  border-radius: 6px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 1rem var(--font-body);
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form .button {
+  justify-self: start;
+}
+
+.contact-confirmation:empty {
+  margin-top: -16px;
+}
+
+.contact-confirmation:not(:empty) {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--color-sage);
+  font-size: 14px;
+}
