@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => ({
           if (path === '/api/checkout') {
             void handleCheckout(request, response, environment);
           } else if (path === '/api/reviews') {
-            void handleReviews(request, response, reviews);
+            void handleReviews(request, response, reviews, environment);
           } else {
             next();
           }
